@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Aktivasi Cencon, CPC &amp; Smartkey • PT UG Arta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-white shadow-sm flex flex-col">
+    <!-- Top Bar Mobile -->
+    <header class="bg-slate-900 text-white px-4 py-4 sticky top-0 z-20">
+      <div class="text-[11px] uppercase tracking-wider text-teal-400 font-semibold">PT UG Arta • Mobile App</div>
+      <h1 class="text-lg font-bold mt-0.5">Form Aktivasi Lapangan</h1>
+      <p class="text-[11px] text-slate-300">Otomatis masuk ke CMS / CPC (Status AKTIF) &amp; Log Aktivasi</p>
+    </header>
+
+    <form id="formAktivasi" class="p-4 space-y-3.5 flex-1 text-sm">
+      <!-- Jenis Aktivasi -->
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Aktivasi *</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="tipe_aktivasi" value="CMS" checked class="peer sr-only">
+            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50 text-center transition">
+              <div class="font-bold text-xs">Aktivasi Cencon (CMS)</div>
+              <div class="text-[10px] text-slate-500">Masuk ke Data CMS</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="tipe_aktivasi" value="CPC" class="peer sr-only">
+            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-slate-900 peer-checked:bg-slate-100 text-center transition">
+              <div class="font-bold text-xs">Aktivasi CPC</div>
+              <div class="text-[10px] text-slate-500">Masuk ke Data CPC</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- SN & ID ATM -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">SN Mesin *</label>
+          <input name="sn" required placeholder="001360827" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">ID ATM *</label>
+          <input name="id_atm" required placeholder="CPC039" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+      </div>
+
+      <!-- Lokasi -->
+      <div>
+        <label class="block text-xs font-semibold mb-1">Lokasi *</label>
+        <input name="lokasi" required placeholder="Nama lokasi / cabang" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+      </div>
+
+      <!-- Branch & Bank -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Branch</label>
+          <input list="listBranch" name="branch" placeholder="Pilih / ketik" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <datalist id="listBranch"></datalist>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Bank</label>
+          <input list="listBank" name="bank" placeholder="Pilih / ketik" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <datalist id="listBank"></datalist>
+        </div>
+      </div>
+
+      <!-- Kanwil & Posisi -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Kanwil</label>
+          <input list="listKanwil" name="kanwil" placeholder="Pilih / ketik" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <datalist id="listKanwil"></datalist>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Posisi</label>
+          <input list="listPosisi" name="posisi" placeholder="Pilih / ketik" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <datalist id="listPosisi"></datalist>
+        </div>
+      </div>
+
+      <!-- Regional & Jenis Cencon -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Regional</label>
+          <select name="regional" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="REGION BARAT">REGION BARAT</option>
+            <option value="REGION TIMUR">REGION TIMUR</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Jenis Cencon</label>
+          <select name="cencon" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="CENCON ONLINE">CENCON ONLINE</option>
+            <option value="CENCON OFFLINE">CENCON OFFLINE</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Smartkey yang digunakan -->
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+        <label class="block text-xs font-bold text-amber-900">Smartkey yang Digunakan (Opsional)</label>
+        <input name="smartkey_id" placeholder="Contoh: SK-0042 (dicatat di Log Aktivasi)"
+          class="w-full border border-amber-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <input name="pic" placeholder="Nama PIC / Teknisi"
+          class="w-full border border-amber-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+      </div>
+
+      <!-- Sektor & Tanggal -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Sektor</label>
+          <input name="sektor" placeholder="CABANG" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Tanggal</label>
+          <input id="tglInput" name="tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+      </div>
+
+      <!-- Keterangan -->
+      <div>
+        <label class="block text-xs font-semibold mb-1">Keterangan</label>
+        <textarea name="keterangan" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+      </div>
+
+      <!-- Upload Foto Aktivasi -->
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Add Foto Cencon (Opsional)</label>
+          <input id="fotoCencon" name="foto_cencon" type="file" accept="image/*" capture="environment"
+            class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-white file:font-semibold">
+          <img id="previewCencon" alt="Preview Cencon" class="hidden mt-2 w-full max-h-44 object-cover rounded-lg border">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">
+            Add Foto User <span class="text-rose-600">* (Wajib)</span>
+          </label>
+          <input id="fotoUser" name="foto_user" type="file" accept="image/*" capture="user" required
+            class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-600 file:text-white file:font-semibold">
+          <img id="previewUser" alt="Preview User" class="hidden mt-2 w-full max-h-44 object-cover rounded-lg border">
+        </div>
+      </div>
+
+      <!-- Feedback -->
+      <div id="feedback" class="hidden rounded-lg px-3 py-2.5 text-xs font-medium"></div>
+
+      <!-- Submit -->
+      <button id="btnSubmit" type="submit"
+        class="w-full bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-bold py-3 rounded-xl shadow transition">
+        Kirim &amp; Aktifkan Sekarang
+      </button>
+    </form>
+  </div>
+
+  <!-- Pop-up Modal Hasil Kirim -->
+  <div id="resultModal" onclick="closeResultModal()" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 text-center border border-slate-200">
+      <div id="resultIcon" class="w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl font-bold mb-3"></div>
+      <h2 id="resultTitle" class="text-base font-bold text-slate-900"></h2>
+      <p id="resultMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line"></p>
+      <button type="button" onclick="closeResultModal()"
+        class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxzZlV53XdBDOdMyigB8Yck6Y3yy-5MFALQe3cIEbmfiV73e3gPW9MKrBJVSVh9-Lex/exec";
+    const MAX_PHOTO_BYTES = 2.5 * 1024 * 1024; // 2.5 MB per foto
+
+    document.getElementById('tglInput').valueAsDate = new Date();
+
+    function fillDatalist(id, values) {
+      const el = document.getElementById(id);
+      const unique = [...new Set(values.map(v => String(v || '').trim()).filter(Boolean))].sort();
+      el.innerHTML = unique.map(v => `<option value="${v.replace(/"/g, '&quot;')}"></option>`).join('');
+    }
+
+    async function hydrateMasterOptions() {
+      try {
+        const res = await fetch(API_URL + '?t=' + Date.now());
+        const data = await res.json();
+        const pool = [...(data.cms || []), ...(data.cpc || []), ...(data.smartkey || [])];
+        fillDatalist('listBranch', pool.map(r => r.branch));
+        fillDatalist('listBank', pool.map(r => r.bank));
+        fillDatalist('listKanwil', pool.map(r => r.kanwil));
+        fillDatalist('listPosisi', pool.map(r => r.posisi));
+      } catch (_) {}
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve({
+            name: file.name,
+            mimeType: file.type || 'image/jpeg',
+            base64
+          });
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file foto'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function bindPreview(inputId, imgId) {
+      const input = document.getElementById(inputId);
+      const img = document.getElementById(imgId);
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) {
+          img.classList.add('hidden');
+          img.removeAttribute('src');
+          return;
+        }
+        img.src = URL.createObjectURL(file);
+        img.classList.remove('hidden');
+      });
+    }
+
+    bindPreview('fotoCencon', 'previewCencon');
+    bindPreview('fotoUser', 'previewUser');
+
+    const form = document.getElementById('formAktivasi');
+    const feedback = document.getElementById('feedback');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    function openResultPopup(type, title, message) {
+      const modal = document.getElementById('resultModal');
+      const icon = document.getElementById('resultIcon');
+      const titleEl = document.getElementById('resultTitle');
+      const msgEl = document.getElementById('resultMessage');
+
+      if (type === 'ok') {
+        icon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl font-bold mb-3 bg-emerald-100 text-emerald-700';
+        icon.textContent = '✓';
+      } else {
+        icon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl font-bold mb-3 bg-rose-100 text-rose-700';
+        icon.textContent = '!';
+      }
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResultModal() {
+      const modal = document.getElementById('resultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showFeedback(type, msg) {
+      feedback.className = type === 'ok'
+        ? 'rounded-lg px-3 py-2.5 text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800'
+        : 'rounded-lg px-3 py-2.5 text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+      feedback.textContent = msg;
+      openResultPopup(
+        type,
+        type === 'ok' ? 'Aktivasi Berhasil' : 'Gagal Mengirim',
+        msg
+      );
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Mengirim...';
+      feedback.className = 'hidden';
+
+      const fileCencon = document.getElementById('fotoCencon').files[0] || null;
+      const fileUser = document.getElementById('fotoUser').files[0] || null;
+
+      if (!fileUser) {
+        showFeedback('err', 'Foto User wajib diupload sebelum mengirim aktivasi.');
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Kirim & Aktifkan Sekarang';
+        return;
+      }
+
+      if ((fileCencon && fileCencon.size > MAX_PHOTO_BYTES) || fileUser.size > MAX_PHOTO_BYTES) {
+        showFeedback('err', 'Ukuran foto maksimal 2.5 MB per file.');
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Kirim & Aktifkan Sekarang';
+        return;
+      }
+
+      const fd = new FormData(form);
+      const tipe = fd.get('tipe_aktivasi');
+      const smartkeyId = String(fd.get('smartkey_id') || '').trim();
+
+      const row = {
+        sn: String(fd.get('sn') || '').trim(),
+        branch: String(fd.get('branch') || '').trim(),
+        status: 'AKTIF',
+        id_atm: String(fd.get('id_atm') || '').trim(),
+        lokasi: String(fd.get('lokasi') || '').trim(),
+        bank: String(fd.get('bank') || '').trim(),
+        sektor: String(fd.get('sektor') || '').trim(),
+        kanwil: String(fd.get('kanwil') || '').trim(),
+        posisi: String(fd.get('posisi') || '').trim(),
+        cencon: String(fd.get('cencon') || '').trim(),
+        pic: String(fd.get('pic') || '').trim(),
+        tanggal: String(fd.get('tanggal') || '').trim(),
+        keterangan: String(fd.get('keterangan') || '').trim(),
+        regional: String(fd.get('regional') || '').trim(),
+        smartkey_id: smartkeyId
+      };
+
+      try {
+        const foto_cencon = fileCencon ? await readFileAsBase64(fileCencon) : null;
+        const foto_user = await readFileAsBase64(fileUser);
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'aktivasi',
+            tipe_aktivasi: tipe,
+            smartkey_id: smartkeyId,
+            row,
+            foto_cencon,
+            foto_user
+          })
+        });
+
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (_) {
+          throw new Error('Respons server bukan JSON valid (cek deployment Apps Script).');
+        }
+        if (!json.ok) throw new Error(json.error || 'Gagal menyimpan');
+
+        const logInfo = json.aktivasiLogged ? ' + tercatat di AKTIVASI' : '';
+        showFeedback('ok', `Berhasil! Masuk ke ${json.targetSheet} (AKTIF)${logInfo}.`);
+        form.reset();
+        document.getElementById('tglInput').valueAsDate = new Date();
+        document.getElementById('previewCencon').classList.add('hidden');
+        document.getElementById('previewUser').classList.add('hidden');
+      } catch (err) {
+        showFeedback('err', 'Gagal mengirim: ' + err.message);
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Kirim & Aktifkan Sekarang';
+      }
+    });
+
+    hydrateMasterOptions();
+  </script>
+</body>
+</html>
